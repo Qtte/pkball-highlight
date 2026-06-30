@@ -1,0 +1,29 @@
+﻿{
+  "profile_name": "yamnet_hit_tuned_low_miss_v1",
+  "created_date": "2026-04-07",
+  "description": "Tuned on match_01 to reduce missed detections while keeping false positives manageable.",
+  "script": "scripts/extract_hit_events_only.py",
+  "args": {
+    "checkpoint": "hit_ckpt_transfer_dataset0327_stratified_20260327_e12.pt",
+    "threshold": 0.18,
+    "event_min_gap_seconds": 0.08,
+    "patch_hop_seconds": 0.08,
+    "expand_seconds": 0.0,
+    "highpass_hz": 0.0,
+    "candidate_boost": true,
+    "candidate_quantile": 0.997,
+    "candidate_min_quantile": 0.965,
+    "candidate_min_gap_seconds": 0.05,
+    "candidate_max_peaks": 700,
+    "candidate_score_mode": "hybrid",
+    "candidate_energy_weight": 1.0,
+    "candidate_onset_weight": 2.5,
+    "candidate_max_region_ms": 200.0,
+    "candidate_auto_relax": true,
+    "candidate_min_peaks": 48,
+    "candidate_offset_seconds": 0.18,
+    "candidate_highpass_hz": 2200.0,
+    "candidate_radius_seconds": 0.40
+  },
+  "quick_command_template": "python .\\scripts\\extract_hit_events_only.py --video <VIDEO_PATH> --output-dir .\\trajectory2d_outputs"
+}

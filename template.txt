@@ -1,0 +1,103 @@
+{
+  "match_id": "match_001",
+
+  "metadata": {
+    "source": "bilibili",
+    "url": "https://www.bilibili.com/video/BV1We4hzyE1T/",
+    "fps": 30,
+    "resolution": "1920x1080",
+    "court_type": "indoor",
+  },
+
+  "homography": {
+    "pixel_points": [
+      [120, 85],
+      [1380, 85],
+      [1380, 890],
+      [120, 890]
+    ],
+    "court_points": [
+      [0.0, 0.0],
+      [6.1, 0.0],
+      [6.1, 13.41],
+      [0.0, 13.41]
+    ],
+    "note": "TL, TR, BR, BL order, unit: meters"
+  },
+
+  "rallies": [
+    {
+      "rally_id": "match_001_r001",
+      "start_time": 12.4,
+      "end_time": 18.2,
+      "hit_timestamps": [12.7, 13.6, 14.5, 15.3, 16.8, 17.4],
+      "camera_cut": {
+        "occurred": false
+      },
+      "termination": "active_point",
+      "intensity": {
+        "fast_exchange": true,
+        "kitchen_approach": true,
+        "wide_movement": false,
+        "momentum_shift": false
+      },
+      "intensity_score": 2,
+      "highlight_label": 2,
+      "hard_case": false,
+      "notes": ""
+    }
+  ]
+}
+```
+
+---
+
+## 各字段的作用说明
+
+**rally级别必须有的字段：**
+
+`start_time` / `end_time` 是秒数，精确到小数点后一位就够，不需要毫秒级精度。
+
+`start_frame` / `end_frame` 是帧号，由 `start_time × fps` 计算得到，方便后续直接切视频帧。
+
+`hit_timestamps` 是这个回合内所有击球时间戳的列表，这个字段后续训练audio特征时直接用。
+
+`highlight_label` 是0/1/2，核心标注字段。
+
+`termination` 记录回合结束方式，取值范围建议固定为：`active_point`、`forced_error`、`unforced_error`、`serve_error`、`unknown`。
+
+`score_criteria` 记录你打分时每个子指标的判断结果，这个字段非常重要，有两个用途：一是方便后续找人复核时对齐标准，二是可以直接用来做标注一致性分析。
+
+termination 
+有人做出明显终结动作（扣杀/放网）    → active_point
+有人被逼到极端位置后失误             → forced_error
+有人无缘无故打出界/下网              → unforced_error
+发球直接出界/下网                    → serve_error
+看不到结局                           → unknown
+
+intensity
+  连续快速对打？     → fast_exchange = true
+  靠近厨房线？       → kitchen_approach = true
+  大范围跑动？       → wide_movement = false
+  形势逆转？         → momentum_shift = false
+---
+
+## 文件组织结构
+```
+annotations/
+├── match_001.json
+├── match_002.json
+└── ...
+
+homography/
+├── match_001_homography.png   ← 标注截图存档
+
+新规则
+当且仅当满足下面条件时，记为 0（normal）：
+
+termination ∈ {unforced_error, serve_error}
+AND intensity_score <= 1
+
+其余所有回合，记为 1（highlight）：
+
+label = 1

@@ -1,0 +1,21 @@
+{
+  "video_dir": "mp4\\test",
+  "output_dir": "annotations_template",
+  "num_videos": 1,
+  "ok": 1,
+  "failed": 0,
+  "skipped_exists": 0,
+  "elapsed_sec": 7.012,
+  "records": [
+    {
+      "video": "mp4\\test\\7.mp4",
+      "match_id": "match_7",
+      "status": "ok",
+      "output_json": "annotations_template\\match_7.json",
+      "num_hit_events": 238,
+      "num_rallies": 26,
+      "elapsed_sec": 7.012,
+      "error": ""
+    }
+  ]
+}

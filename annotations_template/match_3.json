@@ -1,0 +1,74 @@
+{
+  "match_id": "match_3",
+  "metadata": {
+    "source": "bilibili",
+    "url": "https://www.bilibili.com/video/xxxxx",
+    "type": "doubles",
+    "court_type": "indoor",
+    "region": "domestic",
+    "fps": 30,
+    "resolution": "1920x1080"
+  },
+  "homography": {
+    "pixel_points": [
+      [
+        120,
+        85
+      ],
+      [
+        1380,
+        85
+      ],
+      [
+        1380,
+        890
+      ],
+      [
+        120,
+        890
+      ]
+    ],
+    "court_points": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        6.1,
+        0.0
+      ],
+      [
+        6.1,
+        13.41
+      ],
+      [
+        0.0,
+        13.41
+      ]
+    ],
+    "note": "TL, TR, BR, BL order, unit: meters"
+  },
+  "rallies": [
+    {
+      "rally_id": "match_3_r001",
+      "start_time": 30.96,
+      "end_time": 39.48,
+      "hit_timestamps": [
+        30.96,
+        33.48,
+        36.36,
+        39.48
+      ],
+      "termination": "active_point",
+      "intensity": {
+        "fast_exchange": true,
+        "kitchen_approach": true,
+        "wide_movement": false,
+        "momentum_shift": false
+      },
+      "intensity_score": 2,
+      "highlight_label": 2,
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+旧规则
+termination是active_point或forced_error
+  AND intensity_score >= 1
+→ highlight_label = 2
+
+termination是active_point或forced_error
+  AND intensity_score = 0
+→ highlight_label = 1
+
+termination是unforced_error或serve_error
+  AND intensity_score >= 1
+→ highlight_label = 1
+
+termination是unforced_error或serve_error
+  AND intensity_score = 0
+→ highlight_label = 0
+
+termination是unknown
+→ highlight_label = 1（保守处理）
+
+新规则
+当且仅当满足下面条件时，termination记为 0（normal）：
+
+termination ∈ {unforced_error, serve_error}
+AND intensity_score <= 1
+
+其余所有回合，termination记为 1（highlight）：
+
+label = 1
